@@ -158,7 +158,7 @@
             <i class="fa-solid fa-person-running text-mind-cyan"></i>
             <span>2027 TCS London Marathon Fundraiser</span>
             <span class="text-blue-200">•</span>
-            <span id="hero-draw-date-badge" class="text-cyan-200">Next Draw: Live Once All 100 Squares Sold</span>
+            <span id="hero-draw-date-badge" class="text-cyan-200">Next Draw: Once All 100 Squares Sold</span>
             <span class="text-blue-200">•</span>
             <span id="live-sync-badge" class="inline-flex items-center gap-1.5 text-cyan-100">
               <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
@@ -254,7 +254,7 @@
             <i class="fa-solid fa-crown mr-1"></i> Official 100-Square Draw Winner!
           </div>
           <h3 class="text-xl sm:text-2xl font-black" id="winner-banner-name">Congratulations!</h3>
-          <p class="text-xs sm:text-sm text-blue-200" id="winner-banner-details">Drawn Live for Callum's 2027 London Marathon</p>
+          <p class="text-xs sm:text-sm text-blue-200" id="winner-banner-details">Official 100-Square Draw Result</p>
         </div>
       </div>
       <button onclick="triggerConfetti()" class="bg-yellow-400 hover:bg-yellow-300 text-mind-navy font-extrabold px-4 py-2 rounded-xl text-sm transition shadow cursor-pointer">
@@ -274,8 +274,8 @@
         </button>
         <button onclick="switchTab('draw')" id="tab-btn-draw"
                 class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-mind-light hover:text-mind-navy cursor-pointer">
-          <i class="fa-solid fa-dharmachakra"></i>
-          <span>Live Draw & Winner</span>
+          <i class="fa-solid fa-trophy"></i>
+          <span>Official Winner</span>
         </button>
         <button onclick="switchTab('admin')" id="tab-btn-admin"
                 class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-mind-light hover:text-mind-navy cursor-pointer">
@@ -499,102 +499,59 @@
             <div class="w-10 h-10 rounded-xl bg-mind-navy text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">3</div>
             <h3 class="font-extrabold text-mind-navy text-base mb-1">Win £100 & Support Mind</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100 live. The winner gets <strong>£100 cash</strong> and <strong>£400</strong> goes straight to Mind!
+              Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100. The winner gets <strong>£100 cash</strong> and <strong>£400</strong> goes straight to Mind!
             </p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- ==================== TAB 2: LIVE DRAW & WINNER ==================== -->
     <div id="tab-draw" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Interactive Lottery Drum Simulator -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-blue-100 p-6 sm:p-8 shadow-sm flex flex-col items-center text-center">
-          <span class="inline-flex items-center gap-1.5 bg-mind-light text-mind-royal font-extrabold text-xs px-3 py-1 rounded-full border border-blue-200 mb-3">
-            <i class="fa-solid fa-tv"></i> Live Social Media Draw Machine
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-mind-navy">100-Square Draw Simulator</h2>
-          <p class="text-xs sm:text-sm text-slate-500 max-w-md mt-1">
-            Doing a live draw on Instagram or Facebook? Spin the machine below to draw the £100 winning square from 1–100!
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div class="bg-white rounded-2xl border border-blue-100 p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold text-mind-navy flex items-center gap-2">
+            <i class="fa-solid fa-award text-mind-royal"></i>
+            <span>Record Official Winning Square</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">
+            Enter the winning square (1–100) after the draw to announce the winner on the main board.
           </p>
 
-          <!-- Animated Drum Display -->
-          <div class="my-8 relative flex items-center justify-center">
-            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-mind-light to-blue-100 border-8 border-mind-navy shadow-inner flex items-center justify-center relative">
-              <div id="drum-ball" class="lotto-square square-available w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl">
-                ?
-              </div>
+          <form onsubmit="recordOfficialWinner(event)" class="space-y-4">
+            <div>
+              <label for="official-ball-input" class="block text-xs font-bold text-slate-700 mb-1">Winning Square Number (1–100)</label>
+              <input type="number" id="official-ball-input" min="1" max="100" required placeholder="e.g. 42"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm font-bold" />
             </div>
-          </div>
 
-          <div id="drum-result-card" class="w-full max-w-md bg-mind-light border border-blue-200 rounded-2xl p-4 mb-6">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Drawn Square Status</div>
-            <div id="drum-winner-name" class="text-lg sm:text-xl font-black text-mind-navy mt-0.5">Ready to Draw</div>
-            <div id="drum-winner-sub" class="text-xs text-slate-600 mt-0.5">Choose a draw mode below</div>
-          </div>
+            <div>
+              <label for="official-draw-date" class="block text-xs font-bold text-slate-700 mb-1">Draw Date / Note</label>
+              <input type="text" id="official-draw-date" placeholder="e.g. 14 May • £100 Winner"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm" />
+            </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
-            <button onclick="runLiveDraw('taken')" id="btn-draw-taken"
-                    class="flex-1 min-w-[180px] bg-mind-royal hover:bg-mind-navy text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm cursor-pointer">
-              <i class="fa-solid fa-play"></i>
-              <span>Spin (Taken Squares Only)</span>
-            </button>
-            <button onclick="runLiveDraw('all')" id="btn-draw-all"
-                    class="flex-1 min-w-[180px] bg-white hover:bg-mind-light text-mind-navy border-2 border-mind-navy font-extrabold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm cursor-pointer">
-              <i class="fa-solid fa-dice"></i>
-              <span>Spin (All 1–100 Squares)</span>
-            </button>
-          </div>
+            <div class="flex gap-2.5">
+              <button type="submit"
+                      class="flex-1 bg-mind-navy hover:bg-blue-950 text-white font-extrabold py-3 px-4 rounded-xl shadow transition text-sm cursor-pointer">
+                <i class="fa-solid fa-trophy text-yellow-400 mr-1.5"></i> Set Official Winner
+              </button>
+              <button type="button" onclick="clearWinner()"
+                      class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-sm transition cursor-pointer">
+                Clear
+              </button>
+            </div>
+          </form>
         </div>
 
-        <!-- Right: Record Official Draw Result -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="bg-white rounded-2xl border border-blue-100 p-6 shadow-sm">
-            <h3 class="text-lg font-extrabold text-mind-navy flex items-center gap-2">
-              <i class="fa-solid fa-award text-mind-royal"></i>
-              <span>Record Official Winning Square</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">
-              Enter the official winning number (1–100) to crown the £100 winner on the main board.
-            </p>
-
-            <form onsubmit="recordOfficialWinner(event)" class="space-y-4">
-              <div>
-                <label for="official-ball-input" class="block text-xs font-bold text-slate-700 mb-1">Winning Square Number (1–100)</label>
-                <input type="number" id="official-ball-input" min="1" max="100" required placeholder="e.g. 42"
-                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm font-bold" />
-              </div>
-
-              <div>
-                <label for="official-draw-date" class="block text-xs font-bold text-slate-700 mb-1">Draw Date / Note</label>
-                <input type="text" id="official-draw-date" placeholder="e.g. Live Draw on Instagram • £100 Winner"
-                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm" />
-              </div>
-
-              <div class="flex gap-2.5">
-                <button type="submit"
-                        class="flex-1 bg-mind-navy hover:bg-blue-950 text-white font-extrabold py-3 px-4 rounded-xl shadow transition text-sm cursor-pointer">
-                  <i class="fa-solid fa-trophy text-yellow-400 mr-1.5"></i> Set Official Winner
-                </button>
-                <button type="button" onclick="clearWinner()"
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-sm transition cursor-pointer">
-                  Clear
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Rollover / Full Board Info Card -->
-          <div class="bg-mind-navy text-white rounded-2xl p-6 shadow-sm">
-            <h4 class="font-extrabold text-base flex items-center gap-2">
-              <i class="fa-solid fa-circle-info text-mind-cyan"></i>
-              <span>How the £100 Prize Pot Works</span>
-            </h4>
-            <p class="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
-              Every square is £5. Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100 using a random generator live on social media. The lucky winner takes home <strong>£100</strong> and <strong>£400</strong> goes directly to Mind!
-            </p>
-          </div>
+        <!-- Rollover / Full Board Info Card -->
+        <div class="bg-mind-navy text-white rounded-2xl p-6 shadow-sm">
+          <h4 class="font-extrabold text-base flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-mind-cyan"></i>
+            <span>How the £100 Prize Pot Works</span>
+          </h4>
+          <p class="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+            Every square is £5. Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100. The lucky winner takes home <strong>£100</strong> and <strong>£400</strong> goes directly to Mind!
+          </p>
         </div>
       </div>
     </div>
@@ -676,7 +633,7 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Next Draw Date Text</label>
-                <input type="text" id="admin-draw-date" placeholder="e.g. Live Draw Once All 100 Sold" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                <input type="text" id="admin-draw-date" placeholder="e.g. Draw Once All 100 Sold" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
 
               <div>
@@ -827,7 +784,7 @@
         roundLabel: 'Round #1 • 100 Squares',
         pricePerSquare: 5,
         winningPrizePot: 100,
-        drawDateText: 'Draw Live Once All 100 Sold',
+        drawDateText: 'Draw Once All 100 Sold',
         adminPin: '2027'
       },
       // entries: { [number 1..100]: { name: string, note: string, paid: boolean, timestamp: number } }
@@ -839,7 +796,6 @@
     let selectedNumbers = []; // Currently selected available squares by user
     let currentFilter = 'all'; // 'all' | 'available' | 'taken'
     let adminUnlocked = false;
-    let isSpinning = false;
     let activeDbBaseUrl = localStorage.getItem(DB_URL_STORAGE_KEY) || '';
     let syncTimerId = null;
     let isSyncingNow = false;
@@ -1460,60 +1416,6 @@
       }
     }
 
-    // ==================== LIVE DRAW & WINNER LOGIC ====================
-    function runLiveDraw(mode) {
-      if (isSpinning) return;
-
-      let pool = [];
-      if (mode === 'taken') {
-        pool = Object.keys(appState.entries).map(Number);
-        if (pool.length === 0) {
-          showToast('No squares have been taken yet! Try "All 1–100 Squares" or add entries first.', 'warning');
-          return;
-        }
-      } else {
-        for (let i = 1; i <= TOTAL_SQUARES; i++) pool.push(i);
-      }
-
-      isSpinning = true;
-      const drumBall = document.getElementById('drum-ball');
-      const winnerNameEl = document.getElementById('drum-winner-name');
-      const winnerSubEl = document.getElementById('drum-winner-sub');
-
-      drumBall.className = 'lotto-square square-selected w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl';
-      winnerNameEl.textContent = 'Drawing Winning Square...';
-      winnerSubEl.textContent = 'Good luck everyone!';
-
-      let ticks = 0;
-      const maxTicks = 28;
-      const interval = setInterval(() => {
-        const randomPreview = pool[Math.floor(Math.random() * pool.length)];
-        drumBall.textContent = randomPreview;
-        ticks++;
-
-        if (ticks >= maxTicks) {
-          clearInterval(interval);
-          const finalSquare = pool[Math.floor(Math.random() * pool.length)];
-          drumBall.textContent = finalSquare;
-          drumBall.className = 'lotto-square square-winner w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl';
-
-          const entry = appState.entries[finalSquare];
-          if (entry) {
-            winnerNameEl.textContent = `Square #${finalSquare} — ${entry.name}!`;
-            winnerSubEl.textContent = entry.paid
-              ? `Confirmed Paid on Enthuse • Wins £${appState.settings.winningPrizePot}!`
-              : `Reserved (Verify Enthuse payment before paying out £${appState.settings.winningPrizePot})`;
-            triggerConfetti();
-          } else {
-            winnerNameEl.textContent = `Square #${finalSquare} — Unsold!`;
-            winnerSubEl.textContent = 'This square was not claimed — spin again if drawing from sold squares.';
-          }
-
-          isSpinning = false;
-        }
-      }, 75);
-    }
-
     async function recordOfficialWinner(event) {
       event.preventDefault();
       const numVal = Number(document.getElementById('official-ball-input').value);
@@ -1593,7 +1495,7 @@
       const roundLabel = document.getElementById('admin-round-label').value.trim() || 'Round #1 • 100 Squares';
       const price = Math.max(1, Number(document.getElementById('admin-price').value) || 5);
       const prizePot = Math.max(0, Number(document.getElementById('admin-prize-amount').value) || 0);
-      const drawDate = document.getElementById('admin-draw-date').value.trim() || 'Draw Live Once All 100 Sold';
+      const drawDate = document.getElementById('admin-draw-date').value.trim() || 'Draw Once All 100 Sold';
       const newPin = document.getElementById('admin-new-pin').value.trim() || '2027';
       const customDbUrl = (document.getElementById('admin-db-url').value || '').trim().replace(/\/+$/, '');
 
