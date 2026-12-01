@@ -1,0 +1,1822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callum's 2027 London Marathon 100-Square Draw | Supporting Mind</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Canvas Confetti for Winner Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            mind: {
+              navy: '#003087',
+              royal: '#005EB8',
+              cyan: '#00A9E0',
+              light: '#F0F6FC',
+              ice: '#E1EFFB'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F0F6FC;
+      color: #0F172A;
+    }
+
+    /* 100-Square Tile Glossy Styling */
+    .lotto-square {
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .lotto-square::after {
+      content: '';
+      position: absolute;
+      top: 6%;
+      left: 8%;
+      width: 35%;
+      height: 16%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .square-available {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f7fd 75%, #dceaf8 100%);
+      border: 2px solid #005EB8;
+      color: #003087;
+      box-shadow: 0 3px 8px rgba(0, 48, 135, 0.1);
+    }
+
+    .square-available:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: #00A9E0;
+      box-shadow: 0 6px 14px rgba(0, 169, 224, 0.25);
+    }
+
+    .square-selected {
+      background: linear-gradient(145deg, #38bdf8 0%, #00A9E0 65%, #0077b6 100%);
+      border: 2px solid #003087;
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 169, 224, 0.42);
+    }
+
+    .square-taken {
+      background: linear-gradient(145deg, #005EB8 0%, #003087 75%, #001f5c 100%);
+      border: 2px solid #002266;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 34, 102, 0.18);
+    }
+
+    .square-winner {
+      background: linear-gradient(145deg, #fde047 0%, #eab308 65%, #ca8a04 100%);
+      border: 2.5px solid #003087;
+      color: #003087;
+      animation: pulseWinner 1.8s infinite;
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.75);
+    }
+
+    @keyframes pulseWinner {
+      0%, 100% { transform: scale(1.04); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F6FC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #005EB8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Charity Bar -->
+  <div class="bg-mind-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-blue-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-mind-cyan text-mind-navy font-extrabold text-xs">m</span>
+        <span>Supporting <strong>Mind</strong> – For Better Mental Health (Reg. Charity 219830)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-blue-200">2027 TCS London Marathon</span>
+        <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-white text-mind-navy hover:bg-mind-ice font-bold px-3 py-1 rounded-full text-xs transition shadow-sm">
+          <span>Official Enthuse Page</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="bg-gradient-to-br from-mind-navy via-mind-royal to-[#0077c8] text-white relative overflow-hidden">
+    <!-- Decorative subtle circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-mind-cyan/15 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Story & CTA -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-person-running text-mind-cyan"></i>
+            <span>2027 TCS London Marathon Fundraiser</span>
+            <span class="text-blue-200">•</span>
+            <span id="hero-draw-date-badge" class="text-cyan-200">Next Draw: Live Once All 100 Squares Sold</span>
+            <span class="text-blue-200">•</span>
+            <span id="live-sync-badge" class="inline-flex items-center gap-1.5 text-cyan-100">
+              <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+              <span id="live-sync-text">Connecting Live Board...</span>
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            Callum Riddle’s <span class="text-cyan-300">100-Square</span> Draw
+          </h1>
+
+          <p class="text-blue-100 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+            I’m running the <strong class="text-white">2027 TCS London Marathon</strong> to raise vital funds for <strong class="text-white">Mind</strong>, ensuring no one has to face a mental health problem alone. Pick your lucky square (1–100) below for £5, donate via my official Enthuse page, and you could win the <strong class="text-white">£100 cash prize</strong>!
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 bg-white text-mind-navy hover:bg-mind-ice font-extrabold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+              <i class="fa-solid fa-heart text-mind-royal"></i>
+              <span>Donate on Enthuse</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+            </a>
+
+            <a href="#bonus-ball-board"
+               class="inline-flex items-center justify-center gap-2 bg-mind-navy/60 hover:bg-mind-navy/80 text-white border border-white/30 font-bold px-5 py-3.5 rounded-xl transition text-sm sm:text-base">
+              <i class="fa-solid fa-table-cells text-cyan-300"></i>
+              <span>Pick a Square (1–100)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Round & Fundraising Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-2xl border border-blue-100">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-mind-royal" id="round-label-display">Round #1 • Live Board</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-mind-navy">Draw & Charity Breakdown</h2>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-mind-light text-mind-royal flex items-center justify-center text-xl font-black border border-blue-200">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-3 gap-2.5 my-4">
+              <div class="bg-mind-light rounded-xl p-3 text-center border border-blue-100">
+                <div class="text-xs text-slate-500 font-semibold">Entry</div>
+                <div class="text-lg sm:text-xl font-black text-mind-navy" id="stat-price">£5</div>
+                <div class="text-[11px] text-slate-500">per square</div>
+              </div>
+              <div class="bg-mind-light rounded-xl p-3 text-center border border-blue-100">
+                <div class="text-xs text-slate-500 font-semibold">Winning Pot</div>
+                <div class="text-lg sm:text-xl font-black text-mind-royal" id="stat-prize">£100</div>
+                <div class="text-[11px] text-slate-500" id="stat-prize-sub">fixed prize</div>
+              </div>
+              <div class="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                <div class="text-xs text-mind-royal font-semibold">To Mind</div>
+                <div class="text-lg sm:text-xl font-black text-mind-navy" id="stat-charity">£400</div>
+                <div class="text-[11px] text-mind-royal font-medium" id="stat-charity-sub">when full (£500 pot)</div>
+              </div>
+            </div>
+
+            <!-- Board Progress Bar -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs sm:text-sm font-bold">
+                <span class="text-slate-700"><span id="stat-taken-count" class="text-mind-royal">0</span> of 100 Squares Taken</span>
+                <span class="text-mind-navy"><span id="stat-available-count">100</span> Available</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div id="board-progress-bar" class="h-full bg-gradient-to-r from-mind-royal to-mind-cyan rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between items-center text-xs text-slate-500 pt-1">
+                <span>Current Mind Pot: <strong class="text-mind-navy" id="stat-current-mind">£0</strong></span>
+                <span>Winning Pot: <strong class="text-mind-royal" id="stat-current-prize">£100</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Winner Announcement Banner (Shown when a winner is set) -->
+  <section id="winner-banner" class="hidden bg-gradient-to-r from-mind-navy via-blue-900 to-mind-navy text-white border-b-4 border-yellow-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4 text-center sm:text-left">
+        <div id="winner-banner-ball" class="w-14 h-14 rounded-2xl bg-yellow-400 text-mind-navy font-black text-2xl flex items-center justify-center border-4 border-white shadow-lg shrink-0">
+          --
+        </div>
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-yellow-300">
+            <i class="fa-solid fa-crown mr-1"></i> Official 100-Square Draw Winner!
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black" id="winner-banner-name">Congratulations!</h3>
+          <p class="text-xs sm:text-sm text-blue-200" id="winner-banner-details">Drawn Live for Callum's 2027 London Marathon</p>
+        </div>
+      </div>
+      <button onclick="triggerConfetti()" class="bg-yellow-400 hover:bg-yellow-300 text-mind-navy font-extrabold px-4 py-2 rounded-xl text-sm transition shadow cursor-pointer">
+        <i class="fa-solid fa-sparkles mr-1"></i> Celebrate
+      </button>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-blue-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between overflow-x-auto">
+      <div class="flex space-x-1 sm:space-x-2 py-2.5">
+        <button onclick="switchTab('board')" id="tab-btn-board"
+                class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-mind-royal text-white shadow-sm cursor-pointer">
+          <i class="fa-solid fa-table-cells"></i>
+          <span>1–100 Squares Grid</span>
+        </button>
+        <button onclick="switchTab('draw')" id="tab-btn-draw"
+                class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-mind-light hover:text-mind-navy cursor-pointer">
+          <i class="fa-solid fa-dharmachakra"></i>
+          <span>Live Draw & Winner</span>
+        </button>
+        <button onclick="switchTab('admin')" id="tab-btn-admin"
+                class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-mind-light hover:text-mind-navy cursor-pointer">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Organiser Panel</span>
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 text-xs text-slate-500">
+        <span id="nav-sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="nav-sync-text">Syncing Live • 100 Squares • £5 Entry • £100 Prize</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: 100-SQUARE GRID & BOOKING ==================== -->
+    <div id="tab-board" class="space-y-8">
+      <div id="bonus-ball-board" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- Left Column: Interactive 1-100 Grid (7/8 cols on lg/xl) -->
+        <div class="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl shadow-sm border border-blue-100 p-4 sm:p-6">
+          <!-- Grid Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-mind-navy">Choose Your Lucky Square(s)</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Tap any white square (1–100) below to reserve it for the draw.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="luckyDip()"
+                      class="inline-flex items-center gap-1.5 bg-mind-light hover:bg-mind-ice text-mind-royal border border-blue-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                <i class="fa-solid fa-shuffle"></i>
+                <span>Lucky Dip</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pills & Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button onclick="setFilter('all')" id="filter-all" class="filter-pill px-3 py-1.5 rounded-lg bg-white text-mind-navy shadow-sm transition cursor-pointer">
+                All (100)
+              </button>
+              <button onclick="setFilter('available')" id="filter-available" class="filter-pill px-3 py-1.5 rounded-lg text-slate-600 hover:text-mind-navy transition cursor-pointer">
+                Available (<span id="filter-count-avail">100</span>)
+              </button>
+              <button onclick="setFilter('taken')" id="filter-taken" class="filter-pill px-3 py-1.5 rounded-lg text-slate-600 hover:text-mind-navy transition cursor-pointer">
+                Taken (<span id="filter-count-taken">0</span>)
+              </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600">
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-md border-2 border-mind-royal bg-white inline-block"></span> Available
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-md bg-mind-cyan border border-mind-navy inline-block"></span> Selected
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-md bg-mind-navy inline-block"></span> Taken
+              </span>
+            </div>
+          </div>
+
+          <!-- 1-100 Squares Grid (10x10 on desktop, 5x20 on mobile) -->
+          <div id="balls-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Recent Supporters Feed -->
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-mind-navy uppercase tracking-wide">
+                <i class="fa-solid fa-users text-mind-royal mr-1.5"></i> Confirmed & Reserved Squares
+              </h3>
+              <span class="text-xs text-slate-400" id="supporters-subtitle">Click a taken square to view details</span>
+            </div>
+            <div id="supporters-list" class="flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Checkout & Enthuse Flow (5 cols on lg) -->
+        <div class="lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-20">
+          <!-- Step 1 & 2 Card -->
+          <div class="bg-white rounded-2xl shadow-md border border-blue-100 overflow-hidden">
+            <div class="bg-mind-navy text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-extrabold text-base sm:text-lg">Enter the 100-Square Draw</h3>
+                <p class="text-xs text-blue-200">2 quick steps to lock in your squares</p>
+              </div>
+              <span class="bg-mind-cyan text-mind-navy font-black text-xs px-2.5 py-1 rounded-full">
+                £<span id="checkout-unit-price">5</span> / square
+              </span>
+            </div>
+
+            <div class="p-5 space-y-5">
+              <!-- Selected Squares Display -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Your Selected Squares</label>
+                  <button onclick="clearSelection()" id="clear-selection-btn" class="hidden text-xs text-red-600 hover:underline font-semibold cursor-pointer">
+                    Clear all
+                  </button>
+                </div>
+
+                <div id="selected-balls-container" class="min-h-[56px] bg-mind-light border border-dashed border-blue-300 rounded-xl p-3 flex flex-wrap items-center gap-2">
+                  <span class="text-xs text-slate-500 italic">Tap squares on the grid (or use Lucky Dip) to begin...</span>
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+                  <span class="text-sm font-bold text-slate-700">Total Donation:</span>
+                  <span class="text-xl font-black text-mind-navy" id="checkout-total">£0</span>
+                </div>
+              </div>
+
+              <!-- Step 1 Form -->
+              <form id="reserve-form" onsubmit="handleReserveSubmit(event)" class="space-y-3.5">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-mind-royal uppercase tracking-wider">
+                  <span class="w-5 h-5 rounded-full bg-mind-royal text-white inline-flex items-center justify-center text-[11px]">1</span>
+                  <span>Reserve Your Square(s) on Board</span>
+                </div>
+
+                <div>
+                  <label for="player-name" class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                  <input type="text" id="player-name" required maxlength="28" placeholder="e.g. Sarah Jenkins"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm transition" />
+                </div>
+
+                <div>
+                  <label for="player-note" class="block text-xs font-bold text-slate-700 mb-1">Social Handle / Message (Optional)</label>
+                  <input type="text" id="player-note" maxlength="60" placeholder="e.g. @sarahj • Good luck Callum!"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm transition" />
+                </div>
+
+                <button type="submit" id="reserve-submit-btn"
+                        class="w-full bg-mind-royal hover:bg-mind-navy text-white font-extrabold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                  <i class="fa-solid fa-lock"></i>
+                  <span>Lock In My Square(s)</span>
+                </button>
+              </form>
+
+              <!-- Post-Reservation Confirmation Box (Revealed right after reserving) -->
+              <div id="last-booking-box" class="hidden bg-blue-50 border-2 border-mind-cyan rounded-xl p-4 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-mind-royal text-lg mt-0.5"></i>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-mind-navy">Squares Reserved! Now Complete Step 2</h4>
+                    <p class="text-xs text-slate-600 mt-0.5" id="last-booking-summary">
+                      Your squares are locked on the grid. Copy your reference below and paste it into your Enthuse donation message.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-blue-200 rounded-lg p-2.5 flex items-center justify-between gap-2">
+                  <code id="donation-ref-text" class="text-xs font-bold text-mind-navy truncate">Square #1 - Name</code>
+                  <button type="button" onclick="copyDonationRef()"
+                          class="shrink-0 bg-mind-light hover:bg-mind-ice text-mind-royal font-bold px-2.5 py-1.5 rounded-lg text-xs border border-blue-200 transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i>Copy
+                  </button>
+                </div>
+
+                <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer"
+                   class="w-full bg-mind-navy hover:bg-blue-950 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                  <span>Pay £<span id="last-booking-amount">5</span> on Enthuse Now</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+
+              <!-- Divider -->
+              <div class="border-t border-slate-100 pt-4 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-mind-royal uppercase tracking-wider">
+                  <span class="w-5 h-5 rounded-full bg-mind-cyan text-mind-navy inline-flex items-center justify-center text-[11px]">2</span>
+                  <span>Complete Donation on Enthuse</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  All entries are paid directly through Callum’s official London Marathon fundraising page. Please include your <strong>square number(s)</strong> in the Enthuse message box!
+                </p>
+                <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer"
+                   class="w-full bg-white hover:bg-mind-light text-mind-navy border-2 border-mind-navy font-extrabold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                  <i class="fa-solid fa-hand-holding-heart text-mind-royal"></i>
+                  <span>Open Callum's Enthuse Page</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works 3-Step Guide -->
+      <section class="bg-white rounded-2xl border border-blue-100 p-6 sm:p-8 shadow-sm">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-mind-royal">Simple & Transparent</span>
+          <h2 class="text-xl sm:text-2xl font-black text-mind-navy mt-1">How the 100-Square Draw Works</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-mind-light rounded-2xl p-5 border border-blue-100">
+            <div class="w-10 h-10 rounded-xl bg-mind-royal text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">1</div>
+            <h3 class="font-extrabold text-mind-navy text-base mb-1">Pick Your Lucky Square (1–100)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Select any available white square from the 1–100 grid (£5 per square), enter your name, and lock it in on the board. You can pick as many squares as you like!
+            </p>
+          </div>
+
+          <div class="bg-mind-light rounded-2xl p-5 border border-blue-100">
+            <div class="w-10 h-10 rounded-xl bg-mind-cyan text-mind-navy font-black flex items-center justify-center text-lg mb-3 shadow-sm">2</div>
+            <h3 class="font-extrabold text-mind-navy text-base mb-1">Donate via Callum's Enthuse</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Click through to <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer" class="text-mind-royal font-bold underline">Callum’s Enthuse page</a>, donate £5 per square, and pop your chosen square number(s) in the donation message.
+            </p>
+          </div>
+
+          <div class="bg-mind-light rounded-2xl p-5 border border-blue-100">
+            <div class="w-10 h-10 rounded-xl bg-mind-navy text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">3</div>
+            <h3 class="font-extrabold text-mind-navy text-base mb-1">Win £100 & Support Mind</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100 live. The winner gets <strong>£100 cash</strong> and <strong>£400</strong> goes straight to Mind!
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: LIVE DRAW & WINNER ==================== -->
+    <div id="tab-draw" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Interactive Lottery Drum Simulator -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-blue-100 p-6 sm:p-8 shadow-sm flex flex-col items-center text-center">
+          <span class="inline-flex items-center gap-1.5 bg-mind-light text-mind-royal font-extrabold text-xs px-3 py-1 rounded-full border border-blue-200 mb-3">
+            <i class="fa-solid fa-tv"></i> Live Social Media Draw Machine
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-mind-navy">100-Square Draw Simulator</h2>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-md mt-1">
+            Doing a live draw on Instagram or Facebook? Spin the machine below to draw the £100 winning square from 1–100!
+          </p>
+
+          <!-- Animated Drum Display -->
+          <div class="my-8 relative flex items-center justify-center">
+            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-mind-light to-blue-100 border-8 border-mind-navy shadow-inner flex items-center justify-center relative">
+              <div id="drum-ball" class="lotto-square square-available w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl">
+                ?
+              </div>
+            </div>
+          </div>
+
+          <div id="drum-result-card" class="w-full max-w-md bg-mind-light border border-blue-200 rounded-2xl p-4 mb-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Drawn Square Status</div>
+            <div id="drum-winner-name" class="text-lg sm:text-xl font-black text-mind-navy mt-0.5">Ready to Draw</div>
+            <div id="drum-winner-sub" class="text-xs text-slate-600 mt-0.5">Choose a draw mode below</div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+            <button onclick="runLiveDraw('taken')" id="btn-draw-taken"
+                    class="flex-1 min-w-[180px] bg-mind-royal hover:bg-mind-navy text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm cursor-pointer">
+              <i class="fa-solid fa-play"></i>
+              <span>Spin (Taken Squares Only)</span>
+            </button>
+            <button onclick="runLiveDraw('all')" id="btn-draw-all"
+                    class="flex-1 min-w-[180px] bg-white hover:bg-mind-light text-mind-navy border-2 border-mind-navy font-extrabold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm cursor-pointer">
+              <i class="fa-solid fa-dice"></i>
+              <span>Spin (All 1–100 Squares)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Record Official Draw Result -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl border border-blue-100 p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold text-mind-navy flex items-center gap-2">
+              <i class="fa-solid fa-award text-mind-royal"></i>
+              <span>Record Official Winning Square</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">
+              Enter the official winning number (1–100) to crown the £100 winner on the main board.
+            </p>
+
+            <form onsubmit="recordOfficialWinner(event)" class="space-y-4">
+              <div>
+                <label for="official-ball-input" class="block text-xs font-bold text-slate-700 mb-1">Winning Square Number (1–100)</label>
+                <input type="number" id="official-ball-input" min="1" max="100" required placeholder="e.g. 42"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm font-bold" />
+              </div>
+
+              <div>
+                <label for="official-draw-date" class="block text-xs font-bold text-slate-700 mb-1">Draw Date / Note</label>
+                <input type="text" id="official-draw-date" placeholder="e.g. Live Draw on Instagram • £100 Winner"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal focus:ring-2 focus:ring-mind-royal/20 outline-none text-sm" />
+              </div>
+
+              <div class="flex gap-2.5">
+                <button type="submit"
+                        class="flex-1 bg-mind-navy hover:bg-blue-950 text-white font-extrabold py-3 px-4 rounded-xl shadow transition text-sm cursor-pointer">
+                  <i class="fa-solid fa-trophy text-yellow-400 mr-1.5"></i> Set Official Winner
+                </button>
+                <button type="button" onclick="clearWinner()"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-sm transition cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Rollover / Full Board Info Card -->
+          <div class="bg-mind-navy text-white rounded-2xl p-6 shadow-sm">
+            <h4 class="font-extrabold text-base flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-mind-cyan"></i>
+              <span>How the £100 Prize Pot Works</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+              Every square is £5. Once all 100 squares are sold (£500 total), Callum draws one winning number from 1–100 using a random generator live on social media. The lucky winner takes home <strong>£100</strong> and <strong>£400</strong> goes directly to Mind!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: ORGANISER PANEL ==================== -->
+    <div id="tab-admin" class="hidden space-y-6">
+      <!-- Organiser Lock Gate (Default PIN: 2027) -->
+      <div id="admin-lock-screen" class="max-w-md mx-auto bg-white rounded-2xl border border-blue-100 p-6 sm:p-8 shadow-sm text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-mind-light text-mind-royal flex items-center justify-center text-2xl mx-auto border border-blue-200">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-black text-mind-navy">Organiser Controls</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Manage square pricing, winning prize pot, mark donations as paid on Enthuse, edit squares, or export the board for Instagram/WhatsApp.
+          </p>
+        </div>
+
+        <form onsubmit="unlockAdmin(event)" class="space-y-3 text-left">
+          <div>
+            <label for="admin-pin-input" class="block text-xs font-bold text-slate-700 mb-1">Organiser PIN (Default: 2027)</label>
+            <input type="password" id="admin-pin-input" placeholder="Enter PIN (2027)"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-mind-royal outline-none text-sm" />
+          </div>
+          <button type="submit" class="w-full bg-mind-royal hover:bg-mind-navy text-white font-extrabold py-3 rounded-xl transition text-sm cursor-pointer">
+            Unlock Organiser Panel
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <!-- Top Action Bar -->
+        <div class="bg-white rounded-2xl border border-blue-100 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-mind-navy">Callum's 100-Square Board Management</h2>
+            <p class="text-xs text-slate-500" id="admin-db-endpoint-label">Synced in real time with Firebase (`callum-s-number-draw-for-mind-default-rtdb`).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="copySocialUpdate()"
+                    class="bg-mind-royal hover:bg-mind-navy text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-sm cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>Copy Social Media Post</span>
+            </button>
+            <button onclick="loadDemoData()"
+                    class="bg-mind-light hover:bg-mind-ice text-mind-navy border border-blue-200 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Load Demo Entries
+            </button>
+            <button onclick="openResetModal()"
+                    class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset Board
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Round Settings Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-blue-100 p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-extrabold text-mind-navy border-b border-slate-100 pb-3">
+              <i class="fa-solid fa-gear text-mind-royal mr-1.5"></i> Round & Prize Settings
+            </h3>
+
+            <form onsubmit="saveRoundSettings(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Round Title / Label</label>
+                <input type="text" id="admin-round-label" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Price Per Square (£)</label>
+                  <input type="number" id="admin-price" min="1" max="500" step="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Winning Prize Pot (£)</label>
+                  <input type="number" id="admin-prize-amount" min="0" max="10000" step="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Next Draw Date Text</label>
+                <input type="text" id="admin-draw-date" placeholder="e.g. Live Draw Once All 100 Sold" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Change Organiser PIN</label>
+                <input type="text" id="admin-new-pin" maxlength="12" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Database URL (Auto-detected)</label>
+                <input type="url" id="admin-db-url" placeholder="https://callum-s-number-draw-for-mind-default-rtdb.europe-west1.firebasedatabase.app"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-600" />
+              </div>
+
+              <button type="submit" class="w-full bg-mind-navy hover:bg-blue-950 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer">
+                Save & Sync Settings
+              </button>
+            </form>
+          </div>
+
+          <!-- Quick Square Editor Table -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-blue-100 p-6 shadow-sm flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <h3 class="text-base font-extrabold text-mind-navy">
+                <i class="fa-solid fa-list-check text-mind-royal mr-1.5"></i> Manage Squares (1–100)
+              </h3>
+              <div class="flex items-center gap-2">
+                <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Search square # or name..."
+                       class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none focus:border-mind-royal" />
+              </div>
+            </div>
+
+            <div class="overflow-y-auto max-h-[440px] border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-mind-light text-mind-navy sticky top-0 z-10">
+                  <tr>
+                    <th class="py-2.5 px-3 font-extrabold">Square</th>
+                    <th class="py-2.5 px-3 font-extrabold">Supporter</th>
+                    <th class="py-2.5 px-3 font-extrabold">Enthuse Status</th>
+                    <th class="py-2.5 px-3 font-extrabold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-balls-tbody" class="divide-y divide-slate-100">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal for Editing a Single Square in Admin Mode -->
+  <div id="edit-ball-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-blue-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-mind-navy">Edit Square #<span id="modal-ball-num">1</span></h3>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveEditedBall(event)" class="space-y-3.5">
+        <input type="hidden" id="modal-ball-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Supporter Name (Leave blank to free up square)</label>
+          <input type="text" id="modal-ball-name" maxlength="28" placeholder="e.g. Callum's Nan"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Note / Social Handle</label>
+          <input type="text" id="modal-ball-note" maxlength="60" placeholder="Optional note"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <input type="checkbox" id="modal-ball-paid" class="w-4 h-4 accent-mind-royal rounded" />
+          <label for="modal-ball-paid" class="text-sm font-bold text-slate-700">Confirmed Paid on Enthuse</label>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" class="flex-1 bg-mind-royal hover:bg-mind-navy text-white font-extrabold py-2.5 rounded-xl text-sm transition cursor-pointer">
+            Save Square
+          </button>
+          <button type="button" onclick="freeBallFromModal()" class="bg-red-50 hover:bg-red-100 text-red-700 font-bold px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">
+            Clear Square
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Board Reset (Replaces confirm()) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-blue-100 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-black text-slate-900">Start a Fresh 100-Square Round?</h3>
+      <p class="text-xs sm:text-sm text-slate-600">
+        This will clear all 100 squares and reset the current winner so you can run a brand new draw for your 2027 London Marathon fundraising.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="confirmResetBoard()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition cursor-pointer">
+          Yes, Reset Board
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-mind-navy text-blue-200 border-t border-blue-900 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left space-y-1">
+        <div class="font-extrabold text-white text-base">Callum Riddle – 2027 TCS London Marathon</div>
+        <p>Raising funds for <strong>Mind</strong> (Registered Charity No. 219830 in England & Wales).</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle" target="_blank" rel="noopener noreferrer"
+           class="bg-mind-royal hover:bg-mind-cyan hover:text-mind-navy text-white font-bold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2">
+          <span>Support Callum on Enthuse</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    const TOTAL_SQUARES = 100;
+    const STORAGE_KEY = 'callum_london_marathon_100_squares_v2';
+    const DB_URL_STORAGE_KEY = 'callum_firebase_db_url_v1';
+    const ENTHUSE_URL = 'https://2027tcslondonmarathon.enthuse.com/pf/callum-riddle';
+
+    // Candidate Firebase Realtime Database endpoints for Callum's project
+    const CANDIDATE_DB_URLS = [
+      'https://callum-s-number-draw-for-mind-default-rtdb.europe-west1.firebasedatabase.app',
+      'https://callum-s-number-draw-for-mind-default-rtdb.firebaseio.com',
+      'https://callum-s-number-draw-for-mind-default-rtdb.asia-southeast1.firebasedatabase.app'
+    ];
+
+    // Default Application State
+    const defaultState = {
+      settings: {
+        roundLabel: 'Round #1 • 100 Squares',
+        pricePerSquare: 5,
+        winningPrizePot: 100,
+        drawDateText: 'Draw Live Once All 100 Sold',
+        adminPin: '2027'
+      },
+      // entries: { [number 1..100]: { name: string, note: string, paid: boolean, timestamp: number } }
+      entries: {},
+      winner: null // { number: number, dateText: string }
+    };
+
+    let appState = loadState();
+    let selectedNumbers = []; // Currently selected available squares by user
+    let currentFilter = 'all'; // 'all' | 'available' | 'taken'
+    let adminUnlocked = false;
+    let isSpinning = false;
+    let activeDbBaseUrl = localStorage.getItem(DB_URL_STORAGE_KEY) || '';
+    let syncTimerId = null;
+    let isSyncingNow = false;
+
+    // Load local cache safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          entries: parsed.entries || {},
+          winner: parsed.winner || null
+        };
+      } catch (err) {
+        console.error('Failed to load local cache:', err);
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    // Save local cache safely
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Failed to save local cache:', err);
+      }
+    }
+
+    // Update live sync badge UI
+    function setSyncStatus(status, customLabel) {
+      const heroDot = document.getElementById('live-sync-dot');
+      const heroText = document.getElementById('live-sync-text');
+      const navDot = document.getElementById('nav-sync-dot');
+      const navText = document.getElementById('nav-sync-text');
+
+      if (!heroDot || !heroText) return;
+
+      if (status === 'connected') {
+        heroDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        heroText.textContent = customLabel || 'Live Sync Active';
+        if (navDot) navDot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-500';
+        if (navText) navText.textContent = 'Live Board Synced • 100 Squares • £5 Entry • £100 Prize';
+      } else if (status === 'rules_error') {
+        heroDot.className = 'w-2 h-2 rounded-full bg-red-400';
+        heroText.textContent = customLabel || 'Publish Firebase Rules to Sync';
+        if (navDot) navDot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-red-500';
+        if (navText) navText.textContent = 'Sync Paused — Check Firebase Rules';
+      } else {
+        heroDot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
+        heroText.textContent = customLabel || 'Syncing Live Board...';
+      }
+    }
+
+    // Normalize Firebase array/object responses for entries
+    function normalizeEntries(rawEntries) {
+      const clean = {};
+      if (!rawEntries || typeof rawEntries !== 'object') return clean;
+      Object.entries(rawEntries).forEach(([key, val]) => {
+        const num = Number(key);
+        if (num >= 1 && num <= TOTAL_SQUARES && val && typeof val === 'object' && val.name) {
+          clean[num] = {
+            name: String(val.name),
+            note: val.note ? String(val.note) : '',
+            paid: Boolean(val.paid),
+            timestamp: val.timestamp || Date.now()
+          };
+        }
+      });
+      return clean;
+    }
+
+    // Discover which regional Firebase endpoint responds for Callum's project
+    async function discoverFirebaseEndpoint() {
+      const candidates = activeDbBaseUrl
+        ? [activeDbBaseUrl, ...CANDIDATE_DB_URLS.filter(u => u !== activeDbBaseUrl)]
+        : CANDIDATE_DB_URLS;
+
+      for (const baseUrl of candidates) {
+        const cleanBase = baseUrl.replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${cleanBase}/drawState.json`, { cache: 'no-store' });
+          if (res.ok) {
+            activeDbBaseUrl = cleanBase;
+            localStorage.setItem(DB_URL_STORAGE_KEY, cleanBase);
+            return cleanBase;
+          }
+          if (res.status === 401 || res.status === 403) {
+            activeDbBaseUrl = cleanBase;
+            setSyncStatus('rules_error', 'Check Firebase Rules (.read/.write: true)');
+            return null;
+          }
+        } catch (err) {
+          // Try next regional endpoint
+        }
+      }
+      setSyncStatus('rules_error', 'Offline / Database Unreachable');
+      return null;
+    }
+
+    // Pull latest live state from Firebase Realtime Database
+    async function fetchRemoteState(isInitial = false) {
+      if (isSyncingNow && !isInitial) return;
+      isSyncingNow = true;
+
+      try {
+        const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+        if (!baseUrl) return;
+
+        const res = await fetch(`${baseUrl}/drawState.json`, { cache: 'no-store' });
+        if (res.status === 401 || res.status === 403) {
+          setSyncStatus('rules_error', 'Publish Firebase Rules (.read/.write: true)');
+          return;
+        }
+        if (!res.ok) return;
+
+        const remoteData = await res.json();
+
+        // If database is brand new (null), initialize it with defaultState
+        if (remoteData === null) {
+          await pushFullStateToFirebase(appState);
+          setSyncStatus('connected');
+          return;
+        }
+
+        const nextState = {
+          settings: { ...defaultState.settings, ...(remoteData.settings || {}) },
+          entries: normalizeEntries(remoteData.entries),
+          winner: remoteData.winner || null
+        };
+
+        // Remove any locally selected squares that another supporter just claimed
+        const newlyTaken = selectedNumbers.filter(n => Boolean(nextState.entries[n]));
+        if (newlyTaken.length > 0) {
+          selectedNumbers = selectedNumbers.filter(n => !nextState.entries[n]);
+          showToast(`Square #${newlyTaken.join(', #')} was just claimed by someone else!`, 'warning');
+        }
+
+        const prevWinnerNum = appState.winner ? Number(appState.winner.number) : null;
+        const nextWinnerNum = nextState.winner ? Number(nextState.winner.number) : null;
+
+        const changed = JSON.stringify(appState) !== JSON.stringify(nextState);
+        appState = nextState;
+        saveLocalCache();
+        setSyncStatus('connected');
+
+        if (changed || isInitial) {
+          renderAll();
+          if (!isInitial && nextWinnerNum && nextWinnerNum !== prevWinnerNum) {
+            triggerConfetti();
+          }
+        }
+      } catch (err) {
+        console.error('Sync pull error:', err);
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    // Write full state (used on initial setup, settings save, or board reset)
+    async function pushFullStateToFirebase(stateObj) {
+      const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+      if (!baseUrl) return false;
+
+      const res = await fetch(`${baseUrl}/drawState.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(stateObj)
+      });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          setSyncStatus('rules_error', 'Publish Firebase Rules (.read/.write: true)');
+        }
+        return false;
+      }
+      setSyncStatus('connected');
+      return true;
+    }
+
+    // Atomically patch specific entries in Firebase so concurrent claims never overwrite others
+    async function patchEntriesInFirebase(entriesPatchObj) {
+      const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+      if (!baseUrl) return false;
+
+      const res = await fetch(`${baseUrl}/drawState/entries.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entriesPatchObj)
+      });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          setSyncStatus('rules_error', 'Publish Firebase Rules (.read/.write: true)');
+        }
+        return false;
+      }
+      setSyncStatus('connected');
+      return true;
+    }
+
+    // Start real-time polling every 2.5 seconds
+    function startLiveSyncLoop() {
+      fetchRemoteState(true);
+      if (syncTimerId) clearInterval(syncTimerId);
+      syncTimerId = setInterval(() => {
+        if (!document.hidden) {
+          fetchRemoteState(false);
+        }
+      }, 2500);
+    }
+
+    // Reserve Selected Squares (with live Firebase conflict check & atomic PATCH)
+    async function handleReserveSubmit(event) {
+      event.preventDefault();
+
+      if (selectedNumbers.length === 0) {
+        showToast('Please tap at least one white square on the grid first!', 'warning');
+        return;
+      }
+
+      const nameInput = document.getElementById('player-name');
+      const noteInput = document.getElementById('player-note');
+      const submitBtn = document.getElementById('reserve-submit-btn');
+      const name = nameInput.value.trim();
+      const note = noteInput.value.trim();
+
+      if (!name) {
+        showToast('Please enter your name so Callum knows who picked the square.', 'warning');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Checking & Locking Live...</span>`;
+
+      try {
+        // Pull freshest board state right before booking to prevent double-claims
+        await fetchRemoteState(false);
+
+        const conflicts = selectedNumbers.filter(n => Boolean(appState.entries[n]));
+        if (conflicts.length > 0) {
+          showToast(`Sorry, #${conflicts.join(', #')} was just claimed! Please pick another square.`, 'error');
+          selectedNumbers = selectedNumbers.filter(n => !appState.entries[n]);
+          renderAll();
+          return;
+        }
+
+        const bookedSquares = [...selectedNumbers];
+        const totalCost = bookedSquares.length * appState.settings.pricePerSquare;
+        const patchPayload = {};
+
+        bookedSquares.forEach(num => {
+          const entryObj = {
+            name,
+            note,
+            paid: false,
+            timestamp: Date.now()
+          };
+          appState.entries[num] = entryObj;
+          patchPayload[num] = entryObj;
+        });
+
+        saveLocalCache();
+        const synced = await patchEntriesInFirebase(patchPayload);
+
+        // Prepare Step 2 Confirmation Box
+        const squareLabels = bookedSquares.map(n => `#${n}`).join(', ');
+        const refString = `100-Square ${squareLabels} - ${name}`;
+
+        document.getElementById('donation-ref-text').textContent = refString;
+        document.getElementById('last-booking-amount').textContent = totalCost;
+        document.getElementById('last-booking-summary').textContent =
+          `${squareLabels} locked in live for ${name}! Copy your reference below and paste it into your £${totalCost} donation message on Enthuse.`;
+        document.getElementById('last-booking-box').classList.remove('hidden');
+
+        selectedNumbers = [];
+        nameInput.value = '';
+        noteInput.value = '';
+
+        renderAll();
+        if (synced) {
+          showToast(`Locked in ${squareLabels} live for everyone! Complete your £${totalCost} donation on Enthuse.`, 'success');
+        } else {
+          showToast(`Reserved ${squareLabels} locally — check Firebase Rules if not syncing across devices.`, 'warning');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="fa-solid fa-lock"></i><span>Lock In My Square(s)</span>`;
+      }
+    }
+
+    // Custom Toast Notification (No alert() used)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-mind-navy text-white border-l-4 border-mind-cyan',
+        warning: 'bg-amber-600 text-white border-l-4 border-amber-200',
+        error: 'bg-red-600 text-white border-l-4 border-red-200',
+        info: 'bg-mind-royal text-white border-l-4 border-white'
+      };
+
+      const icons = {
+        success: 'fa-circle-check',
+        warning: 'fa-triangle-exclamation',
+        error: 'fa-circle-xmark',
+        info: 'fa-circle-info'
+      };
+
+      toast.className = `${styles[type] || styles.info} pointer-events-auto rounded-xl shadow-xl px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-3 transform transition-all duration-300 translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Escape HTML helper for safe rendering
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      ['board', 'draw', 'admin'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-mind-royal', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-mind-light', 'hover:text-mind-navy');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-mind-royal', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-mind-light', 'hover:text-mind-navy');
+        }
+      });
+
+      if (tabName === 'admin' && adminUnlocked) {
+        renderAdminTable();
+      }
+    }
+
+    // Render entire UI
+    function renderAll() {
+      updateStatsAndHeader();
+      renderGrid();
+      renderSelectedSummary();
+      renderSupportersList();
+      renderWinnerBanner();
+      if (adminUnlocked) {
+        syncAdminInputs();
+        renderAdminTable();
+      }
+    }
+
+    // Update Hero & Stats Card
+    function updateStatsAndHeader() {
+      const { pricePerSquare, winningPrizePot, roundLabel, drawDateText } = appState.settings;
+      const takenCount = Object.keys(appState.entries).length;
+      const availableCount = TOTAL_SQUARES - takenCount;
+
+      const totalFullPot = TOTAL_SQUARES * pricePerSquare;
+      const fullCharity = Math.max(0, totalFullPot - winningPrizePot);
+
+      const currentPot = takenCount * pricePerSquare;
+      const currentCharity = Math.max(0, currentPot - winningPrizePot);
+
+      document.getElementById('round-label-display').textContent = roundLabel;
+      document.getElementById('hero-draw-date-badge').textContent = drawDateText;
+
+      document.getElementById('stat-price').textContent = `£${pricePerSquare}`;
+      document.getElementById('checkout-unit-price').textContent = pricePerSquare;
+
+      document.getElementById('stat-prize').textContent = `£${winningPrizePot}`;
+      document.getElementById('stat-prize-sub').textContent = `fixed cash prize`;
+
+      document.getElementById('stat-charity').textContent = `£${fullCharity}`;
+      document.getElementById('stat-charity-sub').textContent = `when full (£${totalFullPot} pot)`;
+
+      document.getElementById('stat-taken-count').textContent = takenCount;
+      document.getElementById('stat-available-count').textContent = availableCount;
+      document.getElementById('filter-count-avail').textContent = availableCount;
+      document.getElementById('filter-count-taken').textContent = takenCount;
+
+      const pct = Math.round((takenCount / TOTAL_SQUARES) * 100);
+      document.getElementById('board-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('stat-current-mind').textContent = `£${currentCharity}`;
+      document.getElementById('stat-current-prize').textContent = `£${winningPrizePot}`;
+    }
+
+    // Filter Squares
+    function setFilter(filter) {
+      currentFilter = filter;
+      ['all', 'available', 'taken'].forEach(f => {
+        const el = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          el.classList.add('bg-white', 'text-mind-navy', 'shadow-sm');
+          el.classList.remove('text-slate-600');
+        } else {
+          el.classList.remove('bg-white', 'text-mind-navy', 'shadow-sm');
+          el.classList.add('text-slate-600');
+        }
+      });
+      renderGrid();
+    }
+
+    // Render 1-100 Interactive Squares
+    function renderGrid() {
+      const grid = document.getElementById('balls-grid');
+      grid.innerHTML = '';
+
+      for (let num = 1; num <= TOTAL_SQUARES; num++) {
+        const entry = appState.entries[num];
+        const isTaken = Boolean(entry);
+        const isSelected = selectedNumbers.includes(num);
+        const isWinner = appState.winner && Number(appState.winner.number) === num;
+
+        if (currentFilter === 'available' && isTaken) continue;
+        if (currentFilter === 'taken' && !isTaken) continue;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let squareStateClass = 'square-available';
+        if (isWinner) {
+          squareStateClass = 'square-winner';
+        } else if (isTaken) {
+          squareStateClass = 'square-taken';
+        } else if (isSelected) {
+          squareStateClass = 'square-selected';
+        }
+
+        btn.className = `lotto-square ${squareStateClass} rounded-xl py-2 px-1 flex flex-col items-center justify-center min-h-[54px] sm:min-h-[58px] cursor-pointer focus:outline-none`;
+        btn.setAttribute('aria-label', isTaken ? `Square ${num} taken by ${entry.name}` : `Select square ${num}`);
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'font-black text-sm sm:text-base leading-none';
+        numSpan.textContent = num;
+        btn.appendChild(numSpan);
+
+        const subSpan = document.createElement('span');
+        if (isTaken) {
+          const shortName = entry.name.split(' ')[0];
+          subSpan.className = 'mt-1 text-[9px] sm:text-[10px] font-bold text-cyan-200 truncate max-w-[92%] leading-tight';
+          subSpan.textContent = shortName;
+          btn.title = `#${num} - ${entry.name}${entry.paid ? ' (Paid)' : ' (Reserved)'}`;
+          btn.onclick = () => {
+            showToast(`Square #${num} is reserved by ${entry.name}${entry.paid ? ' (Confirmed Paid)' : ' (Awaiting Enthuse payment)'}`, 'info');
+          };
+        } else if (isSelected) {
+          subSpan.className = 'mt-1 text-[9px] font-extrabold text-white leading-tight';
+          subSpan.textContent = 'Selected';
+          btn.onclick = () => toggleBallSelection(num);
+        } else {
+          subSpan.className = 'mt-1 text-[9px] text-slate-400 leading-tight';
+          subSpan.textContent = '£' + appState.settings.pricePerSquare;
+          btn.onclick = () => toggleBallSelection(num);
+        }
+        btn.appendChild(subSpan);
+
+        grid.appendChild(btn);
+      }
+    }
+
+    // Toggle square selection
+    function toggleBallSelection(num) {
+      if (appState.entries[num]) return;
+      const idx = selectedNumbers.indexOf(num);
+      if (idx > -1) {
+        selectedNumbers.splice(idx, 1);
+      } else {
+        selectedNumbers.push(num);
+        selectedNumbers.sort((a, b) => a - b);
+      }
+      renderGrid();
+      renderSelectedSummary();
+    }
+
+    // Lucky Dip (Pick random available square 1-100)
+    function luckyDip() {
+      const available = [];
+      for (let i = 1; i <= TOTAL_SQUARES; i++) {
+        if (!appState.entries[i] && !selectedNumbers.includes(i)) {
+          available.push(i);
+        }
+      }
+      if (available.length === 0) {
+        showToast('No more free squares left to pick!', 'warning');
+        return;
+      }
+      const randomSquare = available[Math.floor(Math.random() * available.length)];
+      selectedNumbers.push(randomSquare);
+      selectedNumbers.sort((a, b) => a - b);
+      renderGrid();
+      renderSelectedSummary();
+      showToast(`Lucky Dip picked Square #${randomSquare}!`, 'success');
+    }
+
+    // Clear current selection
+    function clearSelection() {
+      selectedNumbers = [];
+      renderGrid();
+      renderSelectedSummary();
+    }
+
+    // Render Selected Squares & Total in Checkout Box
+    function renderSelectedSummary() {
+      const container = document.getElementById('selected-balls-container');
+      const clearBtn = document.getElementById('clear-selection-btn');
+      const totalEl = document.getElementById('checkout-total');
+      const price = appState.settings.pricePerSquare;
+
+      totalEl.textContent = `£${selectedNumbers.length * price}`;
+
+      if (selectedNumbers.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `<span class="text-xs text-slate-500 italic">Tap squares on the grid (or use Lucky Dip) to begin...</span>`;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = selectedNumbers.map(num => `
+        <span class="inline-flex items-center gap-1.5 bg-mind-navy text-white font-extrabold text-xs px-3 py-1.5 rounded-lg shadow-xs">
+          <span>#${num}</span>
+          <button type="button" onclick="toggleBallSelection(${num})" class="text-cyan-300 hover:text-white cursor-pointer" title="Remove #${num}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+      `).join('');
+    }
+
+    // Copy Donation Reference using document.execCommand('copy')
+    function copyDonationRef() {
+      const refText = document.getElementById('donation-ref-text').textContent;
+      copyTextToClipboard(refText, 'Copied reference! Paste it in your Enthuse donation message.');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Could not copy automatically—please select and copy manually.', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Render Confirmed & Reserved Supporters List
+    function renderSupportersList() {
+      const listEl = document.getElementById('supporters-list');
+      const entriesArr = Object.entries(appState.entries)
+        .map(([num, data]) => ({ num: Number(num), ...data }))
+        .sort((a, b) => a.num - b.num);
+
+      if (entriesArr.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic">No numbers taken yet — be the first to pick your lucky square!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entriesArr.map(item => `
+        <div class="inline-flex items-center gap-2 bg-mind-light border border-blue-200 rounded-xl px-3 py-1.5 text-xs">
+          <span class="px-2 py-0.5 rounded-md bg-mind-navy text-white font-black flex items-center justify-center text-[11px]">#${item.num}</span>
+          <span class="font-bold text-slate-800">${escapeHtml(item.name)}</span>
+          ${item.paid
+            ? '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md">Paid</span>'
+            : '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Reserved</span>'}
+        </div>
+      `).join('');
+    }
+
+    // Winner Banner
+    function renderWinnerBanner() {
+      const banner = document.getElementById('winner-banner');
+      if (!appState.winner || !appState.winner.number) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const winNum = Number(appState.winner.number);
+      const entry = appState.entries[winNum];
+      const winnerName = entry ? entry.name : 'Unclaimed Square (Redraw)';
+
+      document.getElementById('winner-banner-ball').textContent = winNum;
+      document.getElementById('winner-banner-name').textContent = `Square #${winNum} — ${winnerName} (£${appState.settings.winningPrizePot} Winner!)`;
+      document.getElementById('winner-banner-details').textContent = appState.winner.dateText || 'Official 100-Square Draw Result';
+      banner.classList.remove('hidden');
+    }
+
+    // Confetti Celebration
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#003087', '#005EB8', '#00A9E0', '#FFFFFF', '#FACC15']
+        });
+      }
+    }
+
+    // ==================== LIVE DRAW & WINNER LOGIC ====================
+    function runLiveDraw(mode) {
+      if (isSpinning) return;
+
+      let pool = [];
+      if (mode === 'taken') {
+        pool = Object.keys(appState.entries).map(Number);
+        if (pool.length === 0) {
+          showToast('No squares have been taken yet! Try "All 1–100 Squares" or add entries first.', 'warning');
+          return;
+        }
+      } else {
+        for (let i = 1; i <= TOTAL_SQUARES; i++) pool.push(i);
+      }
+
+      isSpinning = true;
+      const drumBall = document.getElementById('drum-ball');
+      const winnerNameEl = document.getElementById('drum-winner-name');
+      const winnerSubEl = document.getElementById('drum-winner-sub');
+
+      drumBall.className = 'lotto-square square-selected w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl';
+      winnerNameEl.textContent = 'Drawing Winning Square...';
+      winnerSubEl.textContent = 'Good luck everyone!';
+
+      let ticks = 0;
+      const maxTicks = 28;
+      const interval = setInterval(() => {
+        const randomPreview = pool[Math.floor(Math.random() * pool.length)];
+        drumBall.textContent = randomPreview;
+        ticks++;
+
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          const finalSquare = pool[Math.floor(Math.random() * pool.length)];
+          drumBall.textContent = finalSquare;
+          drumBall.className = 'lotto-square square-winner w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black shadow-xl';
+
+          const entry = appState.entries[finalSquare];
+          if (entry) {
+            winnerNameEl.textContent = `Square #${finalSquare} — ${entry.name}!`;
+            winnerSubEl.textContent = entry.paid
+              ? `Confirmed Paid on Enthuse • Wins £${appState.settings.winningPrizePot}!`
+              : `Reserved (Verify Enthuse payment before paying out £${appState.settings.winningPrizePot})`;
+            triggerConfetti();
+          } else {
+            winnerNameEl.textContent = `Square #${finalSquare} — Unsold!`;
+            winnerSubEl.textContent = 'This square was not claimed — spin again if drawing from sold squares.';
+          }
+
+          isSpinning = false;
+        }
+      }, 75);
+    }
+
+    async function recordOfficialWinner(event) {
+      event.preventDefault();
+      const numVal = Number(document.getElementById('official-ball-input').value);
+      const dateVal = document.getElementById('official-draw-date').value.trim() || `Official 100-Square Draw • £${appState.settings.winningPrizePot} Winner`;
+
+      if (!numVal || numVal < 1 || numVal > TOTAL_SQUARES) {
+        showToast('Please enter a valid square number between 1 and 100.', 'warning');
+        return;
+      }
+
+      appState.winner = {
+        number: numVal,
+        dateText: dateVal
+      };
+      saveLocalCache();
+      renderAll();
+      triggerConfetti();
+
+      const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+      if (baseUrl) {
+        await fetch(`${baseUrl}/drawState/winner.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState.winner)
+        });
+      }
+
+      const entry = appState.entries[numVal];
+      showToast(
+        entry ? `Official £${appState.settings.winningPrizePot} Winner broadcast live: #${numVal} (${entry.name})!` : `Square #${numVal} recorded (Unsold).`,
+        'success'
+      );
+    }
+
+    async function clearWinner() {
+      appState.winner = null;
+      saveLocalCache();
+      renderAll();
+
+      const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+      if (baseUrl) {
+        await fetch(`${baseUrl}/drawState/winner.json`, { method: 'DELETE' });
+      }
+      showToast('Winner banner cleared.', 'info');
+    }
+
+    // ==================== ORGANISER / ADMIN LOGIC ====================
+    function unlockAdmin(event) {
+      event.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === appState.settings.adminPin) {
+        adminUnlocked = true;
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        syncAdminInputs();
+        renderAdminTable();
+        showToast('Organiser panel unlocked.', 'success');
+      } else {
+        showToast('Incorrect PIN. Default PIN is 2027.', 'error');
+      }
+    }
+
+    function syncAdminInputs() {
+      document.getElementById('admin-round-label').value = appState.settings.roundLabel;
+      document.getElementById('admin-price').value = appState.settings.pricePerSquare;
+      document.getElementById('admin-prize-amount').value = appState.settings.winningPrizePot;
+      document.getElementById('admin-draw-date').value = appState.settings.drawDateText;
+      document.getElementById('admin-new-pin').value = appState.settings.adminPin;
+      const dbInput = document.getElementById('admin-db-url');
+      if (dbInput) {
+        dbInput.value = activeDbBaseUrl || CANDIDATE_DB_URLS[0];
+      }
+    }
+
+    async function saveRoundSettings(event) {
+      event.preventDefault();
+      const roundLabel = document.getElementById('admin-round-label').value.trim() || 'Round #1 • 100 Squares';
+      const price = Math.max(1, Number(document.getElementById('admin-price').value) || 5);
+      const prizePot = Math.max(0, Number(document.getElementById('admin-prize-amount').value) || 0);
+      const drawDate = document.getElementById('admin-draw-date').value.trim() || 'Draw Live Once All 100 Sold';
+      const newPin = document.getElementById('admin-new-pin').value.trim() || '2027';
+      const customDbUrl = (document.getElementById('admin-db-url').value || '').trim().replace(/\/+$/, '');
+
+      if (customDbUrl) {
+        activeDbBaseUrl = customDbUrl;
+        localStorage.setItem(DB_URL_STORAGE_KEY, customDbUrl);
+      }
+
+      appState.settings = {
+        roundLabel,
+        pricePerSquare: price,
+        winningPrizePot: prizePot,
+        drawDateText: drawDate,
+        adminPin: newPin
+      };
+
+      saveLocalCache();
+      renderAll();
+
+      const baseUrl = activeDbBaseUrl || await discoverFirebaseEndpoint();
+      if (baseUrl) {
+        await fetch(`${baseUrl}/drawState/settings.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState.settings)
+        });
+      }
+      showToast('Round settings saved & synced live!', 'success');
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('admin-balls-tbody');
+      const query = (document.getElementById('admin-search').value || '').trim().toLowerCase();
+      let html = '';
+
+      for (let num = 1; num <= TOTAL_SQUARES; num++) {
+        const entry = appState.entries[num];
+        const nameMatch = entry && entry.name.toLowerCase().includes(query);
+        const numMatch = String(num).includes(query);
+        if (query && !nameMatch && !numMatch) continue;
+
+        html += `
+          <tr class="hover:bg-blue-50/50 transition">
+            <td class="py-2.5 px-3 font-black text-mind-navy">#${num}</td>
+            <td class="py-2.5 px-3">
+              ${entry
+                ? `<div class="font-bold text-slate-800">${escapeHtml(entry.name)}</div>
+                   ${entry.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(entry.note)}</div>` : ''}`
+                : `<span class="text-slate-400 italic">Available</span>`
+              }
+            </td>
+            <td class="py-2.5 px-3">
+              ${entry
+                ? `<button type="button" onclick="togglePaidStatus(${num})"
+                           class="px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition ${entry.paid
+                             ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                             : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}">
+                     ${entry.paid ? '✓ Paid' : 'Mark Paid'}
+                   </button>`
+                : `<span class="text-slate-300">—</span>`
+              }
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="openEditModal(${num})"
+                      class="bg-mind-light hover:bg-mind-ice text-mind-royal font-bold px-2.5 py-1 rounded-lg text-xs border border-blue-200 cursor-pointer">
+                ${entry ? 'Edit' : '+ Assign'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = html;
+    }
+
+    async function togglePaidStatus(num) {
+      if (!appState.entries[num]) return;
+      appState.entries[num].paid = !appState.entries[num].paid;
+      saveLocalCache();
+      renderAll();
+      await patchEntriesInFirebase({ [num]: appState.entries[num] });
+      showToast(`Square #${num} marked as ${appState.entries[num].paid ? 'Paid' : 'Unpaid'} live.`, 'info');
+    }
+
+    function openEditModal(num) {
+      const entry = appState.entries[num];
+      document.getElementById('modal-ball-id').value = num;
+      document.getElementById('modal-ball-num').textContent = num;
+      document.getElementById('modal-ball-name').value = entry ? entry.name : '';
+      document.getElementById('modal-ball-note').value = entry ? (entry.note || '') : '';
+      document.getElementById('modal-ball-paid').checked = entry ? Boolean(entry.paid) : true;
+      document.getElementById('edit-ball-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-ball-modal').classList.add('hidden');
+    }
+
+    async function saveEditedBall(event) {
+      event.preventDefault();
+      const num = Number(document.getElementById('modal-ball-id').value);
+      const name = document.getElementById('modal-ball-name').value.trim();
+      const note = document.getElementById('modal-ball-note').value.trim();
+      const paid = document.getElementById('modal-ball-paid').checked;
+
+      if (!name) {
+        delete appState.entries[num];
+        await patchEntriesInFirebase({ [num]: null });
+        showToast(`Square #${num} is now available again.`, 'info');
+      } else {
+        appState.entries[num] = {
+          name,
+          note,
+          paid,
+          timestamp: Date.now()
+        };
+        await patchEntriesInFirebase({ [num]: appState.entries[num] });
+        showToast(`Square #${num} updated live for ${name}.`, 'success');
+      }
+
+      saveLocalCache();
+      closeEditModal();
+      renderAll();
+    }
+
+    async function freeBallFromModal() {
+      const num = Number(document.getElementById('modal-ball-id').value);
+      delete appState.entries[num];
+      saveLocalCache();
+      closeEditModal();
+      renderAll();
+      await patchEntriesInFirebase({ [num]: null });
+      showToast(`Square #${num} cleared live.`, 'info');
+    }
+
+    // Copy Social Media Update (for Instagram Stories / WhatsApp / Facebook)
+    function copySocialUpdate() {
+      const freeSquares = [];
+      for (let i = 1; i <= TOTAL_SQUARES; i++) {
+        if (!appState.entries[i]) freeSquares.push(i);
+      }
+
+      const { pricePerSquare, winningPrizePot } = appState.settings;
+      const fullPot = TOTAL_SQUARES * pricePerSquare;
+      const charityRaised = Math.max(0, fullPot - winningPrizePot);
+
+      const postText =
+`🏃‍♂️💙 CALLUM'S 2027 LONDON MARATHON 100-SQUARE DRAW FOR MIND! 💙🏃‍♂️
+
+£${pricePerSquare} a square • £${winningPrizePot} Cash Prize (£${charityRaised} goes to Mind)!
+${freeSquares.length} squares left:
+${freeSquares.length > 0 ? freeSquares.join(', ') : 'ALL 100 SQUARES SOLD!'}
+
+1️⃣ Comment or message your square number(s)
+2️⃣ Donate £${pricePerSquare} per square via my Enthuse page with your number:
+${ENTHUSE_URL}
+
+Thank you so much for supporting Mind! 🙌`;
+
+      copyTextToClipboard(postText, 'Social media update copied! Ready to paste into WhatsApp, Facebook, or Instagram.');
+    }
+
+    // Load Sample Demo Entries
+    async function loadDemoData() {
+      const samplePeople = [
+        { num: 4, name: 'Mum & Dad', note: 'So proud of you Callum!', paid: true },
+        { num: 7, name: 'Jake Thompson', note: '@jaket', paid: true },
+        { num: 11, name: 'Emily Carter', note: 'Go smash it!', paid: true },
+        { num: 19, name: 'Chloe Bennett', note: 'For Mind 💙', paid: false },
+        { num: 27, name: 'Nan Riddle', note: 'Lucky 27!', paid: true },
+        { num: 32, name: 'Dan Patel', note: '@danp_runs', paid: true },
+        { num: 48, name: 'Oliver Wright', note: 'Good luck mate!', paid: true },
+        { num: 64, name: 'Sophie Clarke', note: '', paid: false },
+        { num: 77, name: 'Liam Hughes', note: '', paid: true },
+        { num: 88, name: 'Hannah Green', note: '', paid: true },
+        { num: 95, name: 'Tom & Jess', note: '', paid: true },
+        { num: 100, name: 'Auntie Claire', note: 'Top square!', paid: true }
+      ];
+
+      const patchPayload = {};
+      samplePeople.forEach(p => {
+        const entryObj = {
+          name: p.name,
+          note: p.note,
+          paid: p.paid,
+          timestamp: Date.now()
+        };
+        appState.entries[p.num] = entryObj;
+        patchPayload[p.num] = entryObj;
+      });
+
+      selectedNumbers = [];
+      saveLocalCache();
+      renderAll();
+      await patchEntriesInFirebase(patchPayload);
+      showToast('Loaded & synced 12 sample entries across the 1–100 board!', 'success');
+    }
+
+    // Reset Modal Controls
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    async function confirmResetBoard() {
+      appState.entries = {};
+      appState.winner = null;
+      selectedNumbers = [];
+      saveLocalCache();
+      closeResetModal();
+      renderAll();
+      await pushFullStateToFirebase(appState);
+      showToast('Board cleared live and ready for a new round!', 'success');
+    }
+
+    // Initialize on load and start real-time Firebase sync
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      startLiveSyncLoop();
+    });
+  </script>
+</body>
+</html>
